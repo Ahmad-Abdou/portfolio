@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { portfolioData, Project } from '../data/portfolioData';
 import { FolderGit2, ExternalLink, Sparkles, Layers, Cpu, Database, Activity, Images, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { GithubIcon } from './Icons';
@@ -7,6 +7,24 @@ export const Projects: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<'All' | 'AI & ML' | 'Data Viz' | 'Full-Stack'>('All');
   const [activeGalleryProject, setActiveGalleryProject] = useState<Project | null>(null);
   const [galleryIndex, setGalleryIndex] = useState(0);
+
+  useEffect(() => {
+    if (!activeGalleryProject) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const previousPaddingRight = document.body.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+
+    document.body.style.overflow = 'hidden';
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.body.style.paddingRight = previousPaddingRight;
+    };
+  }, [activeGalleryProject]);
 
   const filteredProjects = portfolioData.projects.filter((p) => {
     if (activeFilter === 'All') return true;

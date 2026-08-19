@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { portfolioData, PaperFigure } from '../data/portfolioData';
 import { BookOpen, ExternalLink, Award, CheckCircle2, Maximize2, X, ChevronLeft, ChevronRight, Image as ImageIcon } from 'lucide-react';
 import { GithubIcon } from './Icons';
@@ -7,6 +7,24 @@ export const Publications: React.FC = () => {
   const pub = portfolioData.publications[0];
   const [selectedFigure, setSelectedFigure] = useState<PaperFigure>(pub.figures[0]);
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isModalOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const previousPaddingRight = document.body.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+
+    document.body.style.overflow = 'hidden';
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.body.style.paddingRight = previousPaddingRight;
+    };
+  }, [isModalOpen]);
 
   const handleNextFigure = () => {
     const currentIndex = pub.figures.findIndex((f) => f.id === selectedFigure.id);
