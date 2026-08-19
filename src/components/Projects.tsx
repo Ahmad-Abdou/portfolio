@@ -108,7 +108,10 @@ export const Projects: React.FC = () => {
 
                 {/* GenomeLens Visual Banner with Gallery Button */}
                 {project.id === 'genomelens' && project.image && (
-                  <div className="rounded-2xl overflow-hidden border border-slate-800/90 bg-slate-950/70 relative group/media cursor-pointer" onClick={() => openGallery(project, 0)}>
+                  <div
+                    className="rounded-2xl overflow-hidden border border-slate-800/90 bg-slate-950/70 relative group/media cursor-pointer"
+                    onClick={() => openGallery(project, 0)}
+                  >
                     <img
                       src={project.image}
                       alt={project.title}
@@ -123,7 +126,33 @@ export const Projects: React.FC = () => {
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-500/90 hover:bg-cyan-400 text-black text-xs font-bold shadow-md transition-all"
                       >
                         <Images className="w-3.5 h-3.5" />
-                        <span>View 4 Visual Figures & Case Studies</span>
+                        <span>View 3 Visual Figures & Plots</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Foodi Visual Banner with Gallery Button */}
+                {project.id === 'foodi' && project.image && (
+                  <div
+                    className="rounded-2xl overflow-hidden border border-slate-800/90 bg-slate-950/70 relative group/media cursor-pointer"
+                    onClick={() => openGallery(project, 0)}
+                  >
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="w-full h-44 object-cover object-center group-hover/media:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent flex items-end p-3.5">
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          openGallery(project, 0);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-500/90 hover:bg-cyan-400 text-black text-xs font-bold shadow-md transition-all"
+                      >
+                        <Images className="w-3.5 h-3.5" />
+                        <span>View Visual Screenshots & Menu UI</span>
                       </button>
                     </div>
                   </div>
@@ -269,7 +298,7 @@ export const Projects: React.FC = () => {
         </div>
       </div>
 
-      {/* Interactive Project Gallery Modal (e.g. for GenomeLens) */}
+      {/* Interactive Project Gallery Modal (for GenomeLens and Foodi) */}
       {activeGalleryProject && activeGalleryProject.gallery && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-black/90 backdrop-blur-xl animate-fade-in">
           <div className="relative max-w-6xl w-full bg-slate-900 border border-slate-700 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
@@ -331,7 +360,7 @@ export const Projects: React.FC = () => {
               </p>
 
               {/* Thumbnails */}
-              <div className="grid grid-cols-4 gap-2">
+              <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
                 {activeGalleryProject.gallery.map((item, idx) => (
                   <button
                     key={item.tag}

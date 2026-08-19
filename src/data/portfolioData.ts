@@ -62,10 +62,10 @@ export const portfolioData = {
     email: 'ahmadabdou963@gmail.com',
     phone: '+46 720 283 884',
     github: 'https://github.com/Ahmad-Abdou',
-    linkedin: 'https://www.linkedin.com/in/ahmad-abdou/',
+    linkedin: 'https://www.linkedin.com/in/ahmad-abdou-bb5522179/',
     profileImage: './profile.jpg',
     bioHeadline: 'Bridging Applied AI, Scientific Visualization & Full-Stack Systems',
-    bio: `Software engineer with a focus on applied AI and explainable AI (XAI), especially in research and scientific contexts. At InfraVis, I worked with researchers across various Swedish universities to build tools they actually use, including GenomeLens, now part of Sweden's national e-science infrastructure. My bachelor's thesis, published on arXiv, applied explainable AI methods to real-world trajectory data. I'm comfortable across the full stack, write code meant to be tested and maintained, and I'm currently pursuing my Master's in Computer Science while looking for a role where I can keep working at the intersection of AI and research.`,
+    bio: `Software engineer with a focus on applied AI and explainable AI (XAI), especially in research and scientific contexts. At InfraVis, I worked with researchers across Swedish universities to build tools they actually use, including GenomeLens, now part of Sweden's national e-science infrastructure. My bachelor's thesis, published on arXiv, applied explainable AI methods to real-world trajectory data. I'm comfortable across the full stack, write code meant to be tested and maintained, and I'm currently pursuing my Master's in Computer Science while looking for a role where I can keep working at the intersection of AI and research.`,
     status: 'Open for AI & Software Engineering Roles',
   },
 
@@ -154,12 +154,6 @@ export const portfolioData = {
           tag: 'Variation Plots'
         },
         {
-          title: 'Northern Krill Genomic Case Study',
-          caption: 'Case study visualization on Meganyctiphanes norvegica (Northern Krill) showing sequencing data across distinct geographic populations.',
-          src: './genomelens_figures/genomelens_case_study_krill.jpg',
-          tag: 'Case Study (Krill)'
-        },
-        {
           title: 'Chromosomal Coordinate Track Visuals',
           caption: 'High-density multi-chromosome view mapping genetic variants and divergence metrics across Swedish research cohorts.',
           src: './genomelens_figures/genomelens_chromosome_track.jpg',
@@ -222,7 +216,34 @@ export const portfolioData = {
       github: 'https://github.com/Ahmad-Abdou/Foodi-react',
       githubFrontend: 'https://github.com/Ahmad-Abdou/Foodi-react',
       githubBackend: 'https://github.com/Ahmad-Abdou/foodi',
+      image: './foodi_figures/foodi_hero_banner.jpg',
       featured: false,
+      gallery: [
+        {
+          title: 'Foodi Restaurant Ordering Interface',
+          caption: 'Interactive landing page and online menu order pipeline built with React.',
+          src: './foodi_figures/foodi_hero_banner.jpg',
+          tag: 'Platform UI'
+        },
+        {
+          title: 'Featured Gourmet Specials & Menu Items',
+          caption: 'Dynamic restaurant menu display with responsive product cards and real-time state management.',
+          src: './foodi_figures/foodi_featured_dish.jpg',
+          tag: 'Featured Dishes'
+        },
+        {
+          title: 'Menu Category Customizer & Cart',
+          caption: 'Product customization options, cart management, and payment checkout integration.',
+          src: './foodi_figures/foodi_pizza_menu.jpg',
+          tag: 'Menu Catalog'
+        },
+        {
+          title: 'Desserts & Beverages Ordering Catalog',
+          caption: 'Full-stack catalog with Spring Boot JPA persistence and image upload pipelines.',
+          src: './foodi_figures/foodi_desserts_menu.jpg',
+          tag: 'Desserts Catalog'
+        }
+      ],
       metrics: [
         { label: 'Backend', value: 'Spring Boot + JPA' },
         { label: 'Frontend', value: 'React' },
