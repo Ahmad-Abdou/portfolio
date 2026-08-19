@@ -13,7 +13,7 @@ export const Hero: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center max-w-6xl mx-auto">
           {/* Text Content */}
-          <div className="lg:col-span-8 space-y-6 text-center lg:text-left">
+          <div className="lg:col-span-8 space-y-6 text-center lg:text-left order-2 lg:order-1">
             {/* Status Badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-cyan-500/30 text-xs font-mono backdrop-blur-md shadow-lg shadow-cyan-500/10">
               <span className="relative flex h-2 w-2">
@@ -84,63 +84,51 @@ export const Hero: React.FC = () => {
             </div>
           </div>
 
-          {/* Profile Photo Card */}
-          <div className="lg:col-span-4 flex justify-center">
+          {/* Round Profile Photo Card */}
+          <div className="lg:col-span-4 flex flex-col items-center justify-center order-1 lg:order-2">
             <div className="relative group">
-              {/* Outer Glowing Ring */}
-              <div className="absolute -inset-1.5 bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 rounded-3xl blur-md opacity-70 group-hover:opacity-100 transition-all duration-500 animate-pulse-slow" />
+              {/* Outer Glowing Pulsing Ring */}
+              <div className="absolute -inset-2 bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 rounded-full blur-lg opacity-70 group-hover:opacity-100 transition-all duration-500 animate-pulse-slow" />
               
-              {/* Card Container */}
-              <div className="relative bg-[#0b101b] p-3 rounded-3xl border border-slate-700/70 shadow-2xl backdrop-blur-xl max-w-[290px] sm:max-w-[320px]">
-                <div className="overflow-hidden rounded-2xl relative aspect-[3/4] bg-slate-900">
+              {/* Circular Avatar Container */}
+              <div className="relative w-44 h-44 sm:w-52 sm:h-52 md:w-56 md:h-56 rounded-full p-1.5 bg-gradient-to-tr from-cyan-400 via-blue-500 to-violet-500 shadow-2xl">
+                <div className="w-full h-full rounded-full overflow-hidden bg-slate-900 border-2 border-[#090d16]">
                   <img
                     src={portfolioData.personal.profileImage}
                     alt={portfolioData.personal.name}
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                    className="w-full h-full object-cover object-[center_20%] group-hover:scale-108 transition-transform duration-700"
                   />
-                  {/* Subtle bottom gradient overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#090d16] via-transparent to-transparent opacity-80" />
-                  
-                  {/* Floating Overlay Badge */}
-                  <div className="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-slate-950/85 backdrop-blur-md border border-slate-800/80 text-center">
-                    <span className="text-xs font-bold text-white block">
-                      {portfolioData.personal.name}
-                    </span>
-                    <span className="text-[11px] font-mono text-cyan-400">
-                      Växjö, Sweden
-                    </span>
-                  </div>
-                </div>
-
-                {/* Social Quick Links Bar Under Photo */}
-                <div className="flex items-center justify-center gap-3 pt-3">
-                  <a
-                    href={portfolioData.personal.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:border-slate-700 transition-colors"
-                    aria-label="GitHub Profile"
-                  >
-                    <GithubIcon className="w-4 h-4" />
-                  </a>
-                  <a
-                    href={portfolioData.personal.linkedin}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-[#0a66c2] hover:border-slate-700 transition-colors"
-                    aria-label="LinkedIn Profile"
-                  >
-                    <LinkedinIcon className="w-4 h-4" />
-                  </a>
-                  <a
-                    href={`mailto:${portfolioData.personal.email}`}
-                    className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-400 hover:border-slate-700 transition-colors"
-                    aria-label="Email"
-                  >
-                    <Mail className="w-4 h-4" />
-                  </a>
                 </div>
               </div>
+            </div>
+
+            {/* Social Quick Links Bar Under Photo */}
+            <div className="flex items-center justify-center gap-2.5 mt-5">
+              <a
+                href={portfolioData.personal.github}
+                target="_blank"
+                rel="noreferrer"
+                className="p-2 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-400 hover:text-white hover:border-cyan-500/40 transition-colors shadow-md"
+                aria-label="GitHub Profile"
+              >
+                <GithubIcon className="w-4 h-4" />
+              </a>
+              <a
+                href={portfolioData.personal.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="p-2 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-400 hover:text-[#0a66c2] hover:border-blue-500/40 transition-colors shadow-md"
+                aria-label="LinkedIn Profile"
+              >
+                <LinkedinIcon className="w-4 h-4" />
+              </a>
+              <a
+                href={`mailto:${portfolioData.personal.email}`}
+                className="p-2 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-400 hover:text-cyan-400 hover:border-cyan-500/40 transition-colors shadow-md"
+                aria-label="Email"
+              >
+                <Mail className="w-4 h-4" />
+              </a>
             </div>
           </div>
         </div>

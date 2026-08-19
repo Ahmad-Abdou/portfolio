@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
-import { portfolioData } from '../data/portfolioData';
-import { FolderGit2, ExternalLink, Sparkles, Layers, Cpu, Database, Activity } from 'lucide-react';
+import { portfolioData, Project } from '../data/portfolioData';
+import { FolderGit2, ExternalLink, Sparkles, Layers, Cpu, Database, Activity, Images, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { GithubIcon } from './Icons';
 
 export const Projects: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<'All' | 'AI & ML' | 'Data Viz' | 'Full-Stack'>('All');
+  const [activeGalleryProject, setActiveGalleryProject] = useState<Project | null>(null);
+  const [galleryIndex, setGalleryIndex] = useState(0);
 
   const filteredProjects = portfolioData.projects.filter((p) => {
     if (activeFilter === 'All') return true;
@@ -22,6 +24,11 @@ export const Projects: React.FC = () => {
       default:
         return <Layers className="w-4 h-4 text-slate-400" />;
     }
+  };
+
+  const openGallery = (project: Project, startIndex = 0) => {
+    setActiveGalleryProject(project);
+    setGalleryIndex(startIndex);
   };
 
   return (
@@ -84,13 +91,51 @@ export const Projects: React.FC = () => {
                   </span>
                 </div>
 
-                {/* Optional Project Screenshot / Banner */}
-                {project.image && (
-                  <div className="rounded-2xl overflow-hidden border border-slate-800/90 bg-slate-950/70 aspect-[16/9] max-h-48 flex items-center justify-center">
+                {/* Interactive AI Live GIF Banner */}
+                {project.id === 'interactive-ai' && project.gif && (
+                  <div className="rounded-2xl overflow-hidden border border-cyan-500/30 bg-slate-950/80 relative shadow-lg group/media">
+                    <div className="absolute top-3 left-3 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/85 backdrop-blur-md border border-cyan-500/40 text-[10px] font-mono text-cyan-300">
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+                      <span>Live Interaction Demo</span>
+                    </div>
+                    <img
+                      src={project.gif}
+                      alt="Interactive AI Live Demo"
+                      className="w-full h-48 sm:h-52 object-cover object-top"
+                    />
+                  </div>
+                )}
+
+                {/* GenomeLens Visual Banner with Gallery Button */}
+                {project.id === 'genomelens' && project.image && (
+                  <div className="rounded-2xl overflow-hidden border border-slate-800/90 bg-slate-950/70 relative group/media cursor-pointer" onClick={() => openGallery(project, 0)}>
                     <img
                       src={project.image}
                       alt={project.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-44 object-cover object-top group-hover/media:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent flex items-end p-3.5">
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          openGallery(project, 0);
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-500/90 hover:bg-cyan-400 text-black text-xs font-bold shadow-md transition-all"
+                      >
+                        <Images className="w-3.5 h-3.5" />
+                        <span>View 4 Visual Figures & Case Studies</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Trajectory Visual Analytics Image Banner */}
+                {project.id === 'trajectory-xai' && project.image && (
+                  <div className="rounded-2xl overflow-hidden border border-slate-800/90 bg-slate-950/70 relative">
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="w-full h-44 object-cover object-top"
                     />
                   </div>
                 )}
@@ -157,7 +202,7 @@ export const Projects: React.FC = () => {
                 </div>
 
                 <div className="flex items-center justify-between pt-2">
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-2.5">
                     {project.link && (
                       <a
                         href={project.link}
@@ -165,11 +210,47 @@ export const Projects: React.FC = () => {
                         rel="noreferrer"
                         className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-400 hover:text-cyan-300 bg-cyan-950/40 border border-cyan-800/60 px-3.5 py-2 rounded-xl transition-colors"
                       >
-                        <span>{project.id === 'trajectory-xai' ? 'View Paper' : 'Live Platform'}</span>
+                        <span>{project.id === 'trajectory-xai' ? 'arXiv Paper' : 'Live Platform'}</span>
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                     )}
-                    {project.github && (
+
+                    {project.gallery && (
+                      <button
+                        onClick={() => openGallery(project, 0)}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-200 hover:text-cyan-300 bg-slate-900 border border-slate-800 hover:border-cyan-500/40 px-3.5 py-2 rounded-xl transition-colors"
+                      >
+                        <Images className="w-3.5 h-3.5 text-cyan-400" />
+                        <span>Visual Gallery</span>
+                      </button>
+                    )}
+
+                    {/* Foodi Dual Links */}
+                    {project.githubFrontend && (
+                      <a
+                        href={project.githubFrontend}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white bg-slate-900 border border-slate-800 px-3 py-2 rounded-xl transition-colors"
+                      >
+                        <GithubIcon className="w-3.5 h-3.5 text-cyan-400" />
+                        <span>Frontend</span>
+                      </a>
+                    )}
+                    {project.githubBackend && (
+                      <a
+                        href={project.githubBackend}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white bg-slate-900 border border-slate-800 px-3 py-2 rounded-xl transition-colors"
+                      >
+                        <GithubIcon className="w-3.5 h-3.5 text-emerald-400" />
+                        <span>Backend</span>
+                      </a>
+                    )}
+
+                    {/* Standard GitHub Link */}
+                    {project.github && !project.githubFrontend && (
                       <a
                         href={project.github}
                         target="_blank"
@@ -187,6 +268,95 @@ export const Projects: React.FC = () => {
           ))}
         </div>
       </div>
+
+      {/* Interactive Project Gallery Modal (e.g. for GenomeLens) */}
+      {activeGalleryProject && activeGalleryProject.gallery && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-black/90 backdrop-blur-xl animate-fade-in">
+          <div className="relative max-w-6xl w-full bg-slate-900 border border-slate-700 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+            {/* Modal Header */}
+            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950">
+              <div className="flex items-center gap-3">
+                <span className="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-xs font-mono font-semibold">
+                  {activeGalleryProject.title} • {activeGalleryProject.gallery[galleryIndex].tag}
+                </span>
+                <span className="text-sm font-bold text-white hidden sm:inline">
+                  {activeGalleryProject.gallery[galleryIndex].title}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() =>
+                    setGalleryIndex(
+                      (galleryIndex - 1 + activeGalleryProject.gallery!.length) %
+                        activeGalleryProject.gallery!.length
+                    )
+                  }
+                  className="p-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white"
+                  title="Previous Figure"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={() =>
+                    setGalleryIndex((galleryIndex + 1) % activeGalleryProject.gallery!.length)
+                  }
+                  className="p-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white"
+                  title="Next Figure"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={() => setActiveGalleryProject(null)}
+                  className="p-2 rounded-xl bg-slate-800 text-slate-400 hover:text-white"
+                  title="Close Gallery"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+
+            {/* Modal Image */}
+            <div className="p-4 sm:p-6 flex-1 flex items-center justify-center overflow-auto bg-[#070a12]">
+              <img
+                src={activeGalleryProject.gallery[galleryIndex].src}
+                alt={activeGalleryProject.gallery[galleryIndex].title}
+                className="max-h-[65vh] w-auto max-w-full object-contain rounded-xl shadow-2xl"
+              />
+            </div>
+
+            {/* Modal Footer / Thumbnail Strip & Caption */}
+            <div className="px-6 py-4 bg-slate-950 border-t border-slate-800 space-y-3">
+              <p className="text-xs text-slate-300 font-mono">
+                {activeGalleryProject.gallery[galleryIndex].caption}
+              </p>
+
+              {/* Thumbnails */}
+              <div className="grid grid-cols-4 gap-2">
+                {activeGalleryProject.gallery.map((item, idx) => (
+                  <button
+                    key={item.tag}
+                    onClick={() => setGalleryIndex(idx)}
+                    className={`p-1 rounded-xl border transition-all text-left overflow-hidden bg-slate-900 ${
+                      galleryIndex === idx
+                        ? 'border-cyan-400 ring-2 ring-cyan-500/40'
+                        : 'border-slate-800 opacity-60 hover:opacity-100'
+                    }`}
+                  >
+                    <img
+                      src={item.src}
+                      alt={item.title}
+                      className="w-full h-10 object-cover rounded-lg mb-1"
+                    />
+                    <span className="block text-[10px] font-mono text-slate-300 truncate px-1">
+                      {item.tag}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

@@ -9,7 +9,11 @@ export interface Project {
   tech: string[];
   link?: string;
   github?: string;
+  githubFrontend?: string;
+  githubBackend?: string;
   image?: string;
+  gif?: string;
+  gallery?: { title: string; caption: string; src: string; tag: string }[];
   featured?: boolean;
   metrics?: { label: string; value: string }[];
 }
@@ -130,15 +134,61 @@ export const portfolioData = {
       category: 'Data Viz',
       tagline: 'Interactive comparative genomics visual analytics for Swedish e-science',
       description:
-        'An interactive visualization tool designed for interactive comparative genomics, supporting researchers across nine Swedish universities. Built during work at InfraVis, now deployed as part of Sweden\'s national research infrastructure.',
+        'An interactive visualization tool designed for interactive comparative genomics, supporting researchers across Swedish universities. Built during work at InfraVis, now deployed as part of Sweden\'s national research infrastructure.',
       impact: 'Adopted and actively used by researchers across 5 Swedish universities.',
       tech: ['JavaScript', 'D3.js', 'Gosling.js', 'Node.js', 'Data Visualization'],
       link: 'https://infravis.se/genomelens/',
+      image: './genomelens_figures/genomelens_gui_and_plots.png',
       featured: true,
+      gallery: [
+        {
+          title: 'GenomeLens Full GUI & Comparative Plots',
+          caption: 'Visual analytics tool overview displaying chromosome tracks, genomic population filters, and interactive frequency charts.',
+          src: './genomelens_figures/genomelens_gui_and_plots.png',
+          tag: 'Full GUI & Plots'
+        },
+        {
+          title: 'Genetic Variation Distribution Plots',
+          caption: 'Detailed population genetics plots revealing nucleotide diversity and variation distributions along chromosomes.',
+          src: './genomelens_figures/genomelens_variation_plots.png',
+          tag: 'Variation Plots'
+        },
+        {
+          title: 'Northern Krill Genomic Case Study',
+          caption: 'Case study visualization on Meganyctiphanes norvegica (Northern Krill) showing sequencing data across distinct geographic populations.',
+          src: './genomelens_figures/genomelens_case_study_krill.jpg',
+          tag: 'Case Study (Krill)'
+        },
+        {
+          title: 'Chromosomal Coordinate Track Visuals',
+          caption: 'High-density multi-chromosome view mapping genetic variants and divergence metrics across Swedish research cohorts.',
+          src: './genomelens_figures/genomelens_chromosome_track.jpg',
+          tag: 'Chromosome Track'
+        }
+      ],
       metrics: [
         { label: 'Universities Using Tool', value: '5+' },
         { label: 'Infrastructure', value: 'National e-Science' },
         { label: 'Data Type', value: 'Genomic Sequences' }
+      ]
+    },
+    {
+      id: 'interactive-ai',
+      title: 'Interactive AI',
+      year: '2026',
+      category: 'AI & ML',
+      tagline: 'Dynamic visual communication layer replacing static chatbot responses',
+      description:
+        'Built a modern web application that replaces standard text chatbots with live, interactive visualizations embedded directly inside the conversation stream via real-time WebSocket communication and LLM tool calling.',
+      tech: ['TypeScript', 'React', 'LLMs', 'WebSockets', 'REST APIs', 'Interactive UI'],
+      github: 'https://github.com/Ahmad-Abdou/Interactive-LLM',
+      gif: './interactive_AI.gif',
+      image: './interactive_AI.gif',
+      featured: true,
+      metrics: [
+        { label: 'Latency', value: 'Real-time WebSocket' },
+        { label: 'Format', value: 'Embedded Visuals' },
+        { label: 'Architecture', value: 'Event-driven' }
       ]
     },
     {
@@ -161,23 +211,6 @@ export const portfolioData = {
       ]
     },
     {
-      id: 'interactive-ai',
-      title: 'Interactive AI',
-      year: '2026',
-      category: 'AI & ML',
-      tagline: 'Dynamic visual communication layer replacing static chatbot responses',
-      description:
-        'Built a modern web application that replaces standard text chatbots with live, interactive visualizations embedded directly inside the conversation stream via real-time WebSocket communication and LLM tool calling.',
-      tech: ['TypeScript', 'React', 'LLMs', 'WebSockets', 'REST APIs', 'Interactive UI'],
-      github: 'https://github.com/Ahmad-Abdou',
-      featured: true,
-      metrics: [
-        { label: 'Latency', value: 'Real-time WebSocket' },
-        { label: 'Format', value: 'Embedded Visuals' },
-        { label: 'Architecture', value: 'Event-driven' }
-      ]
-    },
-    {
       id: 'foodi',
       title: 'Foodi Platform',
       year: '2022',
@@ -186,11 +219,13 @@ export const portfolioData = {
       description:
         'Built an end-to-end restaurant management web application featuring a robust Spring Boot microservice architecture, JPA data persistence, email notification pipelines, secure file uploads, and a sleek React frontend.',
       tech: ['Java 8', 'Spring Boot', 'JPA', 'MySQL', 'REST APIs', 'Maven', 'React'],
-      github: 'https://github.com/Ahmad-Abdou',
+      github: 'https://github.com/Ahmad-Abdou/Foodi-react',
+      githubFrontend: 'https://github.com/Ahmad-Abdou/Foodi-react',
+      githubBackend: 'https://github.com/Ahmad-Abdou/foodi',
       featured: false,
       metrics: [
         { label: 'Backend', value: 'Spring Boot + JPA' },
-        { label: 'Database', value: 'MySQL' },
+        { label: 'Frontend', value: 'React' },
         { label: 'Architecture', value: 'RESTful API' }
       ]
     }
@@ -204,10 +239,10 @@ export const portfolioData = {
       type: 'work',
       location: 'Sweden',
       description:
-        'Worked as an Application Expert in Sweden’s national research infrastructure, supporting researchers across nine Swedish universities in building interactive visualizations from scientific data.',
+        'Worked as an Application Expert in Sweden’s national research infrastructure, supporting researchers across Swedish universities in building interactive visualizations from scientific data.',
       achievements: [
         'Built GenomeLens, an interactive comparative genomics tool now used at five universities.',
-        'Collaborated directly with domain scientists across 9 Swedish universities to translate complex biological datasets into intuitive visual exploration tools.',
+        'Collaborated directly with domain scientists across Swedish universities to translate complex biological datasets into intuitive visual exploration tools.',
         'Engineered high-performance graphics pipelines using D3.js and Gosling.js.'
       ],
       tech: ['JavaScript', 'D3.js', 'Gosling.js', 'Node.js', 'Scientific Computing']
@@ -322,9 +357,9 @@ export const portfolioData = {
   },
 
   stats: [
-    { label: 'Universities Supported', value: '9+' },
+    { label: 'Universities Supported', value: '5+' },
     { label: 'Students Mentored', value: '100+' },
     { label: 'arXiv Publications', value: '1' },
-    { label: 'Years of Dev Experience', value: '4+' }
+    { label: 'Years of Dev Experience', value: '2+' }
   ]
 };
