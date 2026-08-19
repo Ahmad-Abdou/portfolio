@@ -9,8 +9,17 @@ export interface Project {
   tech: string[];
   link?: string;
   github?: string;
+  image?: string;
   featured?: boolean;
   metrics?: { label: string; value: string }[];
+}
+
+export interface PaperFigure {
+  id: string;
+  title: string;
+  caption: string;
+  src: string;
+  tag: string;
 }
 
 export interface Publication {
@@ -19,8 +28,10 @@ export interface Publication {
   year: string;
   description: string;
   arxivUrl: string;
+  githubUrl: string;
   tech: string[];
   caseStudies: string[];
+  figures: PaperFigure[];
 }
 
 export interface Experience {
@@ -46,8 +57,9 @@ export const portfolioData = {
     location: 'Växjö, Sweden',
     email: 'ahmadabdou963@gmail.com',
     phone: '+46 720 283 884',
-    github: 'https://github.com/Ahmad-abdou',
+    github: 'https://github.com/Ahmad-Abdou',
     linkedin: 'https://www.linkedin.com/in/ahmad-abdou/',
+    profileImage: './profile.jpg',
     bioHeadline: 'Bridging Applied AI, Scientific Visualization & Full-Stack Systems',
     bio: `Software engineer with a focus on applied AI and explainable AI (XAI), especially in research and scientific contexts. At InfraVis, I worked with researchers across various Swedish universities to build tools they actually use, including GenomeLens, now part of Sweden's national e-science infrastructure. My bachelor's thesis, published on arXiv, applied explainable AI methods to real-world trajectory data. I'm comfortable across the full stack, write code meant to be tested and maintained, and I'm currently pursuing my Master's in Computer Science while looking for a role where I can keep working at the intersection of AI and research.`,
     status: 'Open for AI & Software Engineering Roles',
@@ -65,10 +77,48 @@ export const portfolioData = {
       venue: "Bachelor's Thesis, published on arXiv",
       year: '2025',
       description:
-        'Built an accompanying interactive dashboard where machine learning models group moving objects into behavioral categories, validated with statistical indicators across two real-world case studies: Arctic fox movement and tropical cyclone tracks.',
+        'Built an accompanying interactive visual analytics dashboard where machine learning models group moving objects into behavioral categories and explainable taxonomy zones, validated across two real-world empirical case studies: Arctic fox movement tracking and tropical cyclone tracks.',
       arxivUrl: 'https://arxiv.org/abs/2507.22899',
-      tech: ['Python', 'Flask', 'D3.js', 'Deck.gl', 'Pandas', 'Scikit-learn', 'XAI'],
+      githubUrl: 'https://github.com/Ahmad-Abdou/movement-data-visualization-tool',
+      tech: ['Python', 'Flask', 'D3.js', 'Deck.gl', 'Pandas', 'Scikit-learn', 'Explainable AI (XAI)'],
       caseStudies: ['Arctic Fox Movement Tracking', 'Tropical Cyclone Trajectories'],
+      figures: [
+        {
+          id: 'fig-hurricane',
+          title: 'Tropical Cyclone Trajectory Analytics & 3D Spatial Mapping',
+          caption: 'Figure 4.80 from paper: Full analytics tool dashboard tracking hurricane coordinate streams across 3D geospatial elevation walls, temporal frequency heatmaps, and kinematic parameter charts.',
+          src: './thesis_figures/full_tool_hurricane_case_study.png',
+          tag: 'Dashboard Overview (Fig 4.80)'
+        },
+        {
+          id: 'fig-arctic-fox',
+          title: 'Interactive Arctic Fox Trajectory Exploration & Tool Overview',
+          caption: 'Figure 4.31 from paper: Full visual interface exhibiting multi-agent wildlife exploration, trajectory segment selections, and coordinated spatial views.',
+          src: './thesis_figures/tool_overview_arctic_fox.png',
+          tag: 'Arctic Fox Study (Fig 4.31)'
+        },
+        {
+          id: 'fig-distance-geometry',
+          title: 'Distance Geometry Signatures & Multi-Trajectory Comparison',
+          caption: 'Figure 4.65 from paper: Comparative analysis of spatial curvature and distance geometry signatures between dual trajectory flows.',
+          src: './thesis_figures/trajectory_distance_geometry.png',
+          tag: 'Geometry Signatures (Fig 4.65)'
+        },
+        {
+          id: 'fig-spatial-clustering',
+          title: '3D Trajectory Wall & Temporal Heatmap Analytics',
+          caption: 'Figure 4.53 from paper: 3D spatio-temporal wall elevation combined with segmented heatmap representations for outlier score evaluation.',
+          src: './thesis_figures/hurricane_spatial_clustering.png',
+          tag: '3D Spatial Analytics (Fig 4.53)'
+        },
+        {
+          id: 'fig-decision-boundaries',
+          title: 'Taxonomy Decision Boundaries & Kinematic Feature Importance',
+          caption: 'Figure 4.22 from paper: Outlier score scatter plots with decision boundary partitions and machine learning feature importance distributions.',
+          src: './thesis_figures/decision_boundaries_scatter.png',
+          tag: 'XAI Decision Boundaries (Fig 4.22)'
+        }
+      ]
     }
   ] as Publication[],
 
@@ -92,6 +142,25 @@ export const portfolioData = {
       ]
     },
     {
+      id: 'trajectory-xai',
+      title: 'Trajectory Visual Analytics & XAI',
+      year: '2025',
+      category: 'AI & ML',
+      tagline: 'Explainable AI clustering for multi-agent spatio-temporal trajectories',
+      description:
+        'Interactive analytics engine and dashboard implementing explainable AI taxonomy models on spatial movement datasets (Arctic wildlife and extreme weather cyclones). Accompanying tool to arXiv:2507.22899 publication.',
+      tech: ['Python', 'Deck.gl', 'D3.js', 'Scikit-learn', 'Flask', 'XAI'],
+      link: 'https://arxiv.org/abs/2507.22899',
+      github: 'https://github.com/Ahmad-Abdou/movement-data-visualization-tool',
+      featured: true,
+      image: './thesis_figures/full_tool_hurricane_case_study.png',
+      metrics: [
+        { label: 'Paper Status', value: 'arXiv:2507.22899' },
+        { label: 'Validation', value: '2 Case Studies' },
+        { label: 'Repository', value: 'Open Source' }
+      ]
+    },
+    {
       id: 'interactive-ai',
       title: 'Interactive AI',
       year: '2026',
@@ -100,28 +169,12 @@ export const portfolioData = {
       description:
         'Built a modern web application that replaces standard text chatbots with live, interactive visualizations embedded directly inside the conversation stream via real-time WebSocket communication and LLM tool calling.',
       tech: ['TypeScript', 'React', 'LLMs', 'WebSockets', 'REST APIs', 'Interactive UI'],
+      github: 'https://github.com/Ahmad-Abdou',
       featured: true,
       metrics: [
         { label: 'Latency', value: 'Real-time WebSocket' },
         { label: 'Format', value: 'Embedded Visuals' },
         { label: 'Architecture', value: 'Event-driven' }
-      ]
-    },
-    {
-      id: 'trajectory-xai',
-      title: 'Trajectory Visual Analytics & XAI',
-      year: '2025',
-      category: 'AI & ML',
-      tagline: 'Explainable AI clustering for multi-agent spatio-temporal trajectories',
-      description:
-        'Interactive analytics engine and dashboard implementing explainable AI taxonomy models on spatial movement datasets (Arctic wildlife and extreme weather cyclones). Accompanying tool to arXiv publication.',
-      tech: ['Python', 'Deck.gl', 'D3.js', 'Scikit-learn', 'Flask', 'XAI'],
-      link: 'https://arxiv.org/abs/2507.22899',
-      featured: true,
-      metrics: [
-        { label: 'Paper Status', value: 'Published on arXiv' },
-        { label: 'Validation', value: '2 Case Studies' },
-        { label: 'Model Focus', value: 'Explainable ML' }
       ]
     },
     {
@@ -133,6 +186,7 @@ export const portfolioData = {
       description:
         'Built an end-to-end restaurant management web application featuring a robust Spring Boot microservice architecture, JPA data persistence, email notification pipelines, secure file uploads, and a sleek React frontend.',
       tech: ['Java 8', 'Spring Boot', 'JPA', 'MySQL', 'REST APIs', 'Maven', 'React'],
+      github: 'https://github.com/Ahmad-Abdou',
       featured: false,
       metrics: [
         { label: 'Backend', value: 'Spring Boot + JPA' },

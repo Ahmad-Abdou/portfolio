@@ -97,10 +97,11 @@ export const TerminalWidget: React.FC<TerminalWidgetProps> = ({ isOpen, onClose 
       case 'arxiv':
       case 'publication':
         response = (
-          <div className="text-xs space-y-1">
+          <div className="text-xs space-y-1.5">
             <p className="text-emerald-400 font-bold">{portfolioData.publications[0].title}</p>
             <p className="text-slate-300">{portfolioData.publications[0].description}</p>
-            <p className="text-cyan-400">Link: <a href={portfolioData.publications[0].arxivUrl} target="_blank" rel="noreferrer" className="underline">{portfolioData.publications[0].arxivUrl}</a></p>
+            <p className="text-cyan-400">arXiv: <a href={portfolioData.publications[0].arxivUrl} target="_blank" rel="noreferrer" className="underline">{portfolioData.publications[0].arxivUrl}</a></p>
+            <p className="text-slate-300">GitHub: <a href={portfolioData.publications[0].githubUrl} target="_blank" rel="noreferrer" className="text-cyan-400 underline">{portfolioData.publications[0].githubUrl}</a></p>
           </div>
         );
         break;
