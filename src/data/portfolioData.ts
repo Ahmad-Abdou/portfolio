@@ -70,8 +70,8 @@ export const portfolioData = {
   },
 
   languages: [
-    { name: 'English', proficiency: 'Fluent', level: 95 },
     { name: 'Arabic', proficiency: 'Fluent (Native)', level: 100 },
+    { name: 'English', proficiency: 'Fluent', level: 100 },
     { name: 'Swedish', proficiency: 'Advanced', level: 85 },
   ],
 

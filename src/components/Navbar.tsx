@@ -1,13 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { portfolioData } from '../data/portfolioData';
-import { Menu, X, Mail, Sparkles, Terminal } from 'lucide-react';
+import { Menu, X, Mail, Sparkles } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 
-interface NavbarProps {
-  onOpenTerminal?: () => void;
-}
-
-export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal }) => {
+export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -68,16 +64,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal }) => {
 
         {/* Action Buttons */}
         <div className="hidden lg:flex items-center space-x-3">
-          {onOpenTerminal && (
-            <button
-              onClick={onOpenTerminal}
-              className="p-2 text-slate-400 hover:text-cyan-400 hover:bg-slate-800/60 border border-slate-800 rounded-lg transition-all"
-              title="Open Interactive Terminal"
-            >
-              <Terminal className="w-4 h-4" />
-            </button>
-          )}
-
           <a
             href={portfolioData.personal.github}
             target="_blank"
